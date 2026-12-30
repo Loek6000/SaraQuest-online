@@ -2,16 +2,18 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<meta name="versie" content="dc2336b62b07">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07121b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>SaraQuest</title>
 <link rel="icon" href="sq.ico">
-<link rel="stylesheet" href="spel.css">
+<link rel="stylesheet" href="spel.css?v=dc2336b62b07">
 </head>
 <body>
 <svg id="bord" viewBox="0 0 864 1152"></svg>
+<div id="nieuw" role="status" hidden><span>Er is een nieuwe versie.</span><button id="knopNieuw" class="hoofd">Bijwerken</button></div>
 <nav>
   <button id="knopScores">Scores</button>
   <button id="knopOpties">Opties</button>
@@ -60,6 +62,6 @@
   <p>Laat SaraQuest op deze pc openstaan. De scores komen in dezelfde lijst.</p>
   <div class="rij"><button class="hoofd sluit">Sluiten</button></div>
 </dialog>
-<script src="spel.js"></script>
+<script src="spel.js?v=dc2336b62b07"></script>
 </body>
 </html>

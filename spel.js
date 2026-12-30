@@ -370,6 +370,27 @@ $("knopBrowser").onclick = async () => {
 };
 document.querySelectorAll(".sluit").forEach(b => { b.onclick = () => b.closest("dialog").close(); });
 
+// ---------- Nieuwe versie ----------
+// naar-online.ps1 zet het versienummer in index.html en versie.json. Lokaal is er geen nummer.
+const VERSIE = document.querySelector("meta[name=versie]")?.content;
+let nieuweVersie = "";
+async function zoekNieuweVersie() {
+  if (!VERSIE || !$("nieuw").hidden) return;
+  try {
+    const r = await fetch("versie.json?t=" + Date.now(), { cache: "no-store" });
+    const { versie } = await r.json();
+    if (versie === VERSIE) return;
+    nieuweVersie = versie;
+    $("nieuw").hidden = false;
+    indeling();
+  } catch { /* geen internet: later opnieuw */ }
+}
+// Met het nummer in het adres haalt de browser niet de oude pagina uit zijn geheugen.
+$("knopNieuw").onclick = () => location.replace("?v=" + nieuweVersie);
+zoekNieuweVersie();
+setInterval(zoekNieuweVersie, 5 * 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) zoekNieuweVersie(); });
+
 api("info").then(i => { vanaf = i.vanaf; }).catch(() => {});
 teken();
 meld("Onthoud de kleuren en druk ze na");
