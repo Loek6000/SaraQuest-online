@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07121b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>SaraQuest</title>
+<link rel="icon" href="sq.ico">
+<link rel="stylesheet" href="spel.css">
+</head>
+<body>
+<svg id="bord" viewBox="0 0 864 1152"></svg>
+<nav>
+  <button id="knopScores">Scores</button>
+  <button id="knopOpties">Opties</button>
+  <button id="knopBrowser">Andere apparaten</button>
+</nav>
+
+<dialog id="dlgNaam" aria-labelledby="naamKop">
+  <form id="frmNaam">
+    <h2 id="naamKop"></h2>
+    <p id="naamUitleg">Vul je naam en een zelfgekozen wachtwoord in. Eén letter is genoeg. Speel je vaker, gebruik dan steeds hetzelfde wachtwoord.</p>
+    <label>Naam <input id="naam" maxlength="20" required autocomplete="off" spellcheck="false"></label>
+    <label>Wachtwoord <input id="wachtwoord" type="password" maxlength="100" required autocomplete="off"></label>
+    <p id="naamFout" class="fout" role="alert"></p>
+    <div class="rij"><button type="submit" class="hoofd">Opslaan</button><button type="button" id="nietOpslaan">Niet opslaan</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgScores" aria-labelledby="scoresKop">
+  <h2 id="scoresKop">Beste scores</h2>
+  <p id="scoresTekst"></p>
+  <table id="tabel"><thead><tr><th></th><th>Naam</th><th>Level</th><th>Score</th></tr></thead><tbody></tbody></table>
+  <div class="rij"><button class="hoofd sluit">Sluiten</button></div>
+</dialog>
+
+<dialog id="dlgOpties" aria-labelledby="optiesKop">
+  <h2 id="optiesKop">Opties</h2>
+  <label>Bedenktijd per druk
+    <select id="optTijd">
+      <option value="level">Per level: 10 tot 20 seconden</option>
+      <option value="10">10 seconden</option>
+      <option value="15">15 seconden</option>
+      <option value="20">20 seconden</option>
+      <option value="30">30 seconden</option>
+      <option value="60">60 seconden</option>
+      <option value="0">Onbeperkt</option>
+    </select></label>
+  <label class="vink"><input type="checkbox" id="optAftellen"> Seconden aftellen in beeld</label>
+  <label class="vink"><input type="checkbox" id="optGeluid"> Geluid</label>
+  <div class="rij"><button class="hoofd sluit">Sluiten</button></div>
+</dialog>
+
+<dialog id="dlgBrowser" aria-labelledby="browserKop">
+  <h2 id="browserKop">Spelen op een ander apparaat</h2>
+  <p>Typ dit adres in de browser van een telefoon, tablet of andere computer op hetzelfde netwerk:</p>
+  <p id="adressen"></p>
+  <p>Laat SaraQuest op deze pc openstaan. De scores komen in dezelfde lijst.</p>
+  <div class="rij"><button class="hoofd sluit">Sluiten</button></div>
+</dialog>
+<script src="spel.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; height: 100dvh; background: #07121b; color: #f2f5f7; font: 17px/1.45 "Trebuchet MS", sans-serif; overflow: hidden; }
+#bord { flex: 1; min-height: 0; width: 100%; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+#bord text { fill: #fff; font-weight: bold; paint-order: stroke; stroke: #07101c; stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
+#bord [role=button] { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.dof { fill: #000; stroke: #000; stroke-width: 2; stroke-linejoin: round; opacity: .5; }
+.licht { opacity: 0; filter: brightness(1.3) saturate(1.15); }
+.rand { fill: none; stroke: #fff; stroke-width: 5; stroke-linejoin: round; opacity: 0; }
+.aan .dof { opacity: 0; }
+.aan .licht, .aan .rand { opacity: 1; }
+.kleur:focus-visible .rand { opacity: .7; stroke-dasharray: 14 12; }
+#start:focus-visible circle { stroke: #ffd75e; stroke-width: 5; }
+.stip { fill: #07101c; stroke: #fff; stroke-width: 3; }
+.stip.vol { fill: #ffd75e; }
+#bord #tijd { fill: #c9d6de; font-weight: normal; }
+
+nav { display: flex; justify-content: center; gap: 8px; padding: 8px; }
+button { font: inherit; color: #f2f5f7; background: #1b3342; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; }
+button:hover { background: #26485c; }
+button.hoofd { background: #ffd75e; color: #1d1605; font-weight: bold; }
+button.hoofd:hover { background: #ffe48f; }
+button:disabled { opacity: .6; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+dialog { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; border: 0; border-radius: 12px; padding: 22px 24px; background: #10232f; color: inherit; }
+dialog::backdrop { background: rgba(3, 9, 14, .72); }
+h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; }
+p { margin: 0 0 14px; }
+p:empty { display: none; }
+label { display: block; margin-bottom: 12px; }
+input, select { display: block; width: 100%; margin-top: 4px; font: inherit; padding: 9px 11px; border: 1px solid #5f8296; border-radius: 8px; background: #07121b; color: inherit; }
+.vink { display: flex; align-items: center; gap: 10px; min-height: 40px; margin-bottom: 4px; cursor: pointer; }
+.vink input { width: 22px; height: 22px; margin: 0; accent-color: #ffd75e; }
+.fout { color: #ffb3a6; }
+.rij { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: normal; color: #a9c0cd; }
+th, td { padding: 5px 8px 5px 0; overflow-wrap: anywhere; }
+th:nth-child(n+3), td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+tr.ik { color: #ffd75e; font-weight: bold; }
+#adressen { font-size: 21px; font-weight: bold; color: #ffd75e; white-space: pre-line; user-select: text; overflow-wrap: anywhere; }
+@media (pointer: coarse) { button { min-height: 44px; } }
+@media (max-width: 420px) { nav button { padding: 9px 10px; font-size: 15px; } }
+/* telefoon op zijn kant: knoppen rechtsonder naast de schijf */
+.liggend nav { position: fixed; right: 0; bottom: 0; width: calc(100vw - 101vh); flex-wrap: wrap; }
+.liggend nav button { padding: 7px 10px; font-size: 14px; }
