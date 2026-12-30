@@ -45,3 +45,4 @@ tr.ik { color: #ffd75e; font-weight: bold; }
 /* telefoon op zijn kant: knoppen rechtsonder naast de schijf */
 .liggend nav { position: fixed; right: 0; bottom: 0; width: calc(100vw - 101vh); flex-wrap: wrap; }
 .liggend nav button { padding: 7px 10px; font-size: 14px; }
+label[hidden] { display: none; }
