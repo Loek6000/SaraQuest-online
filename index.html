@@ -2,66 +2,261 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="versie" content="dc2336b62b07">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07121b">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#8a0030">
 <title>SaraQuest</title>
-<link rel="icon" href="sq.ico">
-<link rel="stylesheet" href="spel.css?v=dc2336b62b07">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconen/icoon-192.png">
+<link rel="stylesheet" href="css/stijl.css?v=5.1">
 </head>
 <body>
-<svg id="bord" viewBox="0 0 864 1152"></svg>
-<div id="nieuw" role="status" hidden><span>Er is een nieuwe versie.</span><button id="knopNieuw" class="hoofd">Bijwerken</button></div>
-<nav>
-  <button id="knopScores">Scores</button>
-  <button id="knopOpties">Opties</button>
-  <button id="knopBrowser">Andere apparaten</button>
-</nav>
 
-<dialog id="dlgNaam" aria-labelledby="naamKop">
-  <form id="frmNaam">
-    <h2 id="naamKop"></h2>
-    <p id="naamUitleg">Vul je naam en een zelfgekozen wachtwoord in. Eén letter is genoeg. Speel je vaker, gebruik dan steeds hetzelfde wachtwoord.</p>
-    <label>Naam <input id="naam" maxlength="20" required autocomplete="off" spellcheck="false"></label>
-    <label>Wachtwoord <input id="wachtwoord" type="password" maxlength="100" required autocomplete="off"></label>
-    <p id="naamFout" class="fout" role="alert"></p>
-    <div class="rij"><button type="submit" class="hoofd">Opslaan</button><button type="button" id="nietOpslaan">Niet opslaan</button></div>
-  </form>
-</dialog>
+<div id="lava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-<dialog id="dlgScores" aria-labelledby="scoresKop">
-  <h2 id="scoresKop">Beste scores</h2>
-  <p id="scoresTekst"></p>
-  <table id="tabel"><thead><tr><th></th><th>Naam</th><th>Level</th><th>Score</th></tr></thead><tbody></tbody></table>
-  <div class="rij"><button class="hoofd sluit">Sluiten</button></div>
-</dialog>
+<section id="naamscherm" class="scherm" hidden>
+  <h1>Hoe heet je?</h1>
+  <input id="naam" type="text" maxlength="20" autocomplete="off" autocapitalize="words">
+  <div id="spelers"></div>
+  <div class="knoppen"><button id="naam-klaar" class="groot">Verder</button></div>
+</section>
 
-<dialog id="dlgOpties" aria-labelledby="optiesKop">
-  <h2 id="optiesKop">Opties</h2>
-  <label>Bedenktijd per druk
-    <select id="optTijd">
-      <option value="level">Per level: 10 tot 20 seconden</option>
-      <option value="10">10 seconden</option>
-      <option value="15">15 seconden</option>
-      <option value="20">20 seconden</option>
-      <option value="30">30 seconden</option>
-      <option value="60">60 seconden</option>
-      <option value="0">Onbeperkt</option>
-    </select></label>
-  <label class="vink"><input type="checkbox" id="optAftellen"> Seconden aftellen in beeld</label>
-  <label class="vink"><input type="checkbox" id="optGeluid"> Geluid</label>
-  <div class="rij"><button class="hoofd sluit">Sluiten</button></div>
-</dialog>
+<section id="startscherm" class="scherm" hidden>
+  <h1 id="groet"></h1>
+  <div class="spellen">
+    <button id="geheugen" class="groot breed">🧠 Geheugen</button>
+    <button id="spelen" class="groot">🔍 Zoek de verschillen</button>
+    <button id="luisteren" class="groot">👂 Luisteren</button>
+    <button id="sommen" class="groot">🔢 Sommen</button>
+    <button id="vormen" class="groot">🔷 Vormen</button>
+    <button id="vierop" class="groot">🔴 4 op een rij</button>
+    <button id="dammen" class="groot">⚫ Dammen</button>
+    <button id="bingo" class="groot">🎱 Bingo</button>
+    <button id="boter" class="groot">❌ Boter, kaas en eieren</button>
+    <button id="yahtzee" class="groot">🎲 Yahtzee</button>
+    <button id="kamertje" class="groot">🏨 Kamertje verhuren</button>
+  </div>
+  <div class="knoppen geen"><button id="nieuwe-versie" class="groot stil nieuwe-versie" hidden>Nieuwe versie</button></div>
+  <div id="voet"><button id="stem" class="stil"></button><button id="opties" class="stil">⚙ Instellingen</button></div>
+  <p id="versie"></p>
+  <button id="test-knop" class="stil" hidden>Plaatjes bekijken (test)</button>
+</section>
 
-<dialog id="dlgBrowser" aria-labelledby="browserKop">
-  <h2 id="browserKop">Spelen op een ander apparaat</h2>
-  <p>Typ dit adres in de browser van een telefoon, tablet of andere computer op hetzelfde netwerk:</p>
-  <p id="adressen"></p>
-  <p>Laat SaraQuest op deze pc openstaan. De scores komen in dezelfde lijst.</p>
-  <div class="rij"><button class="hoofd sluit">Sluiten</button></div>
-</dialog>
-<script src="spel.js?v=dc2336b62b07"></script>
+<section id="spelscherm" class="scherm" hidden>
+  <div class="golven" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="nog" aria-live="polite"></div>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <div id="tekeningen">
+    <canvas id="boven" width="1152" height="864"></canvas>
+    <canvas id="onder" width="1152" height="864"></canvas>
+  </div>
+  <div id="teststrook" hidden>
+    <p id="test-info"></p>
+    <div class="knoppen">
+      <button id="test-vorige" class="groot">◀</button>
+      <button id="test-andere" class="stil">Andere</button>
+      <button id="test-alles" class="stil">Alles</button>
+      <button id="test-volgende" class="groot">▶</button>
+    </div>
+    <div class="knoppen"><button id="test-stop" class="stil">Stoppen met testen</button></div>
+  </div>
+  <div id="strook">
+    <div class="regel">
+      <span id="score"></span>
+      <span id="gevonden" aria-label="gevonden"></span>
+    </div>
+    <div class="regel"><span id="credits" aria-label="credits"></span><span id="melding" aria-live="polite"></span></div>
+    <div class="knoppen">
+      <button id="hint" class="rond">?<small id="hints-over"></small></button>
+      <button id="stoppen" class="groot stil">Stoppen</button>
+    </div>
+  </div>
+</section>
+
+<section id="luisterscherm" class="scherm oefen" hidden>
+  <div class="golven" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="woord" aria-live="polite"></div>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <div id="voorbeeld" hidden><img alt=""></div>
+  <div id="kaarten"></div>
+  <div class="regel"><span id="luister-score"></span><span id="luister-beurten"></span></div>
+  <div class="regel"><span id="luister-credits" aria-label="credits"></span><span id="luister-melding" aria-live="polite"></span></div>
+  <div class="knoppen">
+    <button id="luister-hint" class="rond">?<small id="luister-hints-over"></small></button>
+    <button id="nog-eens" class="groot nog"><span aria-hidden="true">🔊</span>Nog eens</button>
+    <button id="luister-stoppen" class="groot stil">Stoppen</button>
+  </div>
+</section>
+
+<section id="somscherm" class="scherm oefen" hidden>
+  <div class="golven" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <div id="som-vraag" aria-live="polite"></div>
+  <div id="som-plaatjes"></div>
+  <div id="som-antwoorden"></div>
+  <div class="regel"><span id="som-score"></span><span id="som-beurten"></span></div>
+  <div class="regel"><span id="som-credits" aria-label="credits"></span><span id="som-melding" aria-live="polite"></span></div>
+  <div class="knoppen">
+    <button id="som-hint" class="rond">?<small id="som-hints-over"></small></button>
+    <button id="som-nog-eens" class="groot nog"><span aria-hidden="true">🔊</span>Nog eens</button>
+    <button id="som-stoppen" class="groot stil">Stoppen</button>
+  </div>
+</section>
+
+<section id="vierscherm" class="scherm kleurig" hidden>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <h1 aria-label="4 op een rij"><b>4</b> <b>OP</b> <b>&rsquo;N</b> <b>RIJ</b><i class="vlag"></i></h1>
+  <div id="vier-midden"><div id="vier-veld"><div id="vier-bord"></div><p id="vier-winst" hidden>4 op een rij!<small>Gewonnen!</small></p></div></div>
+  <div id="vier-kaart">
+    <div class="wie"><i class="steen1"></i><span><strong id="vier-naam"></strong><small>Rood</small></span></div>
+    <div id="vier-midden-stand"><strong id="vier-stand" aria-label="gewonnen partijen"></strong><small id="vier-niveau"></small></div>
+    <div class="wie rechts"><span><strong>Telefoon</strong><small>Geel</small></span><i class="steen2"></i></div>
+    <div id="vier-melding" aria-live="polite"></div>
+  </div>
+  <div id="vier-voet">
+    <button id="vier-stoppen">☰ Menu</button>
+    <button id="vier-opnieuw">↻ Opnieuw</button>
+    <span id="vier-score"></span>
+  </div>
+</section>
+
+<section id="damscherm" class="scherm oefen" hidden>
+  <div class="golven" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <div id="dam-melding" aria-live="polite"></div>
+  <div id="dam-midden"><div id="dam-bord"></div></div>
+  <div class="regel"><span id="dam-score"></span><span id="dam-niveau"></span></div>
+  <div class="knoppen">
+    <button id="dam-terug" class="groot stil">↩ Terug</button>
+    <button id="dam-opnieuw" class="groot stil">↻ Opnieuw</button>
+    <button id="dam-stoppen" class="groot stil">Stoppen</button>
+  </div>
+</section>
+
+<section id="bingoscherm" class="scherm oefen" hidden>
+  <div class="golven" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <div id="bingo-melding" aria-live="polite"></div>
+  <div id="bingo-boven"><button id="bingo-bal" aria-label="nog eens horen"></button><div id="bingo-vorige"></div></div>
+  <div id="bingo-midden"><div id="bingo-kaart"></div></div>
+  <div id="bingo-ander"></div>
+  <div class="regel"><span id="bingo-score"></span><span id="bingo-niveau"></span></div>
+  <div class="knoppen">
+    <button id="bingo-volgende" class="groot"></button>
+    <button id="bingo-stoppen" class="groot stil">Stoppen</button>
+  </div>
+</section>
+
+<section id="boterscherm" class="scherm oefen" hidden>
+  <div class="golven" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <div id="boter-melding" aria-live="polite"></div>
+  <div id="boter-uitleg"></div>
+  <div id="boter-midden"><div id="boter-bord"></div></div>
+  <div class="regel"><span id="boter-score"></span><span id="boter-niveau"></span></div>
+  <div class="knoppen">
+    <button id="boter-opnieuw" class="groot">↻ Opnieuw</button>
+    <button id="boter-stoppen" class="groot stil">Stoppen</button>
+  </div>
+</section>
+
+<section id="kamerscherm" class="scherm oefen" hidden>
+  <div class="golven" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <div id="kamer-melding" aria-live="polite"></div>
+  <div id="kamer-stand"></div>
+  <div id="kamer-midden"><div id="kamer-bord"><div id="kamer-veld"></div></div></div>
+  <div class="regel"><span id="kamer-score"></span><span id="kamer-niveau"></span></div>
+  <div class="knoppen">
+    <button id="kamer-opnieuw" class="groot">↻ Opnieuw</button>
+    <button id="kamer-stoppen" class="groot stil">Stoppen</button>
+  </div>
+</section>
+
+<section id="yahtzeescherm" class="scherm kleurig" hidden>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <h1 aria-label="Yahtzee"><b>Y</b><b>A</b><b>H</b><b>T</b><b>Z</b><b>E</b><b>E</b><i class="vlag"></i></h1>
+  <div id="yz-stenen"></div>
+  <button id="yz-gooi"><strong id="yz-knop-tekst"></strong><span id="yz-worp" aria-live="polite"></span></button>
+  <div id="yz-kaart"><div id="yz-boven"></div><div id="yz-onder"></div></div>
+  <div id="yz-voet">
+    <button id="yz-terug">↩ Terug</button>
+    <strong id="yz-totaal"></strong>
+    <button id="yz-stoppen">Stoppen</button>
+  </div>
+</section>
+
+<section id="geheugenscherm" class="scherm" hidden>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <svg id="gh-bord" viewBox="0 0 864 1152"></svg>
+  <button id="gh-stoppen" class="stil">Stoppen</button>
+</section>
+
+<section id="instelscherm" class="scherm" hidden>
+  <h1>Instellingen</h1>
+  <div id="instellingen"></div>
+  <button id="vanzelf" class="stil"></button>
+  <button id="alles-opnieuw" class="stil">⏮ Helemaal opnieuw</button>
+  <div class="knoppen">
+    <button id="instel-klaar" class="groot">Klaar</button>
+    <button id="andere-speler" class="stil">Andere speler</button>
+  </div>
+</section>
+
+<section id="eindscherm" class="scherm" hidden>
+  <h1 id="eind-titel"></h1>
+  <p id="eind-spel"></p>
+  <p id="eind-reden"></p>
+  <p id="eind-score" class="reus"></p>
+  <p id="eind-plek"></p>
+  <ol class="ranglijst"></ol>
+  <div class="knoppen"><button id="opnieuw" class="groot">↻ Nog een keer</button><button id="naar-spellen" class="groot stil">Spellen</button></div>
+  <button id="eind-begin" class="stil">⏮ Helemaal opnieuw</button>
+</section>
+
+<div id="van-voren-melding" class="melding-venster" role="dialog" aria-label="Helemaal opnieuw" hidden>
+  <div>
+    <h2 id="van-voren-titel"></h2>
+    <p id="van-voren-uitleg"></p>
+    <button id="van-voren-nee" class="groot">Nee, niet doen</button>
+    <button id="van-voren-ja">Ja, opnieuw</button>
+  </div>
+</div>
+
+<div id="update-melding" class="melding-venster" role="dialog" aria-label="Nieuwe versie" hidden>
+  <div>
+    <h2>Er is een nieuwe versie!</h2>
+    <button id="update-nu" class="groot">Nu vernieuwen</button>
+    <button id="update-later" class="stil">Later</button>
+  </div>
+</div>
+
+<div id="bijgewerkt-melding" class="melding-venster" role="dialog" aria-label="Bijgewerkt" hidden>
+  <div>
+    <h2>Het spel is bijgewerkt!</h2>
+    <p id="bijgewerkt-versie"></p>
+    <button id="bijgewerkt-ok" class="groot">Verder</button>
+  </div>
+</div>
+
+<script src="js/config.js?v=5.1"></script>
+<script src="js/opslag.js?v=5.1"></script>
+<script src="js/naam.js?v=5.1"></script>
+<script src="js/spellen/verschillen.js?v=5.1"></script>
+<script src="js/spraak.js?v=5.1"></script>
+<script src="js/hartje.js?v=5.1"></script>
+<script src="js/app.js?v=5.1"></script>
+<script src="js/spellen/luisteren.js?v=5.1"></script>
+<script src="js/spellen/sommen.js?v=5.1"></script>
+<script src="js/spellen/vormen.js?v=5.1"></script>
+<script src="js/spellen/vierop.js?v=5.1"></script>
+<script src="js/spellen/dammen.js?v=5.1"></script>
+<script src="js/spellen/bingo.js?v=5.1"></script>
+<script src="js/spellen/boter.js?v=5.1"></script>
+<script src="js/spellen/yahtzee.js?v=5.1"></script>
+<script src="js/spellen/kamertje.js?v=5.1"></script>
+<script src="js/spellen/geheugen.js?v=5.1"></script>
+<script src="js/scorebord.js?v=5.1"></script>
+<script src="js/instellingen.js?v=5.1"></script>
+<script src="js/menu.js?v=5.1"></script>
 </body>
 </html>
